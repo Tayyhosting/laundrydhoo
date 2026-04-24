@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('nomor_customer');
             $table->text('alamat_customer');
             $table->string('layanan_cucian');
-            $table->double('kuantitas'); // Kolom Qty
+            $table->double('berat'); // Kolom Qty
             $table->integer('harga');    // Ini Total Harga
             $table->string('status')->default('proses');
             $table->timestamps();

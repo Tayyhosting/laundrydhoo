@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Laporan_Penjualan_NayyLaundry</title>
+    <title>Laporan_Penjualan_ridhoLaundry</title>
     <style>
         body { font-family: Arial, sans-serif; font-size: 12px; }
         .header { text-align: center; margin-bottom: 30px; }
@@ -15,7 +15,7 @@
 </head>
 <body>
     <div class="header">
-        <h2>LAPORAN PENJUALAN NAYY LAUNDRY</h2>
+        <h2>LAPORAN PENJUALAN RIDHOO LAUNDRY</h2>
         <p>Tanggal Cetak: {{ date('d F Y') }} | Oleh: {{ auth()->user()->name }}</p>
     </div>
 
@@ -26,7 +26,7 @@
                 <th>Tanggal</th>
                 <th>Nama Customer</th>
                 <th>Layanan</th>
-                <th>Qty</th>
+                <th>Berat</th>
                 <th>Total Harga</th>
                 <th>Status</th>
             </tr>
@@ -39,7 +39,7 @@
                 <td>{{ $t->created_at->format('d/m/Y') }}</td>
                 <td>{{ $t->nama_customer }}</td>
                 <td>{{ $t->layanan_cucian }}</td>
-                <td align="center">{{ $t->kuantitas }}</td>
+                <td align="center">{{ $t->berat }}</td>
                 <td align="right">Rp {{ number_format($t->harga, 0, ',', '.') }}</td>
                 <td align="center">{{ strtoupper($t->status) }}</td>
             </tr>
@@ -58,7 +58,7 @@
     <div style="margin-top: 50px; float: right; width: 200px; text-align: center;">
         <p>Hormat Kami,</p>
         <br><br><br>
-        <p><strong>Admin NayyLaundry</strong></p>
+        <p><strong>Admin BROO RIDHO</strong></p>
     </div>
 </body>
 </html>

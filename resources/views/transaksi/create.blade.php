@@ -4,64 +4,84 @@
 
 @section('content')
 <div class="container-fluid pt-3">
-    <div class="card card-primary">
-        <div class="card-header"><h3 class="card-title">Tambah Transaksi</h3></div>
-        <form action="{{ route('transaksi.store') }}" method="POST">
-            @csrf
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
+    <div class="row">
+        <div class="col-md-8 mx-auto"> <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Form Input Transaksi</h3>
+                </div>
+                
+                <form action="{{ route('transaksi.store') }}" method="POST">
+                    @csrf
+                    <div class="card-body">
                         <div class="form-group">
-                            <label>Nama Pelanggan</label>
-                            <input type="text" name="nama_customer" class="form-control" 
+                            <label for="nama_customer">Nama Pelanggan</label>
+                            <input type="text" name="nama_customer" id="nama_customer" class="form-control" 
                                 value="{{ auth()->user()->role == 'customer' ? auth()->user()->name : '' }}" 
                                 {{ auth()->user()->role == 'customer' ? 'readonly' : 'required' }}>
                         </div>
-                        <div class="form-group">
-                            <label>Nomor HP</label>
-                            <input type="text" name="nomor_customer" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Alamat</label>
-                            <textarea name="alamat_customer" class="form-control" rows="3" required></textarea>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label>Layanan</label>
-                            <input type="text" id="layanan" name="layanan_cucian" class="form-control" placeholder="Contoh: Cuci Kiloan" required>
-                        </div>
+
                         <div class="row">
-                            <div class="col-6">
-                                <label>Harga /Unit</label>
-                                <input type="number" id="harga_satuan" class="form-control" placeholder="Rp">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="nomor_customer">Nomor Telepon</label>
+                                    <input type="text" name="nomor_customer" id="nomor_customer" class="form-control" required>
+                                </div>
                             </div>
-                            <div class="col-6">
-                                <label>Kuantitas (Qty)</label>
-                                <input type="number" step="0.1" id="qty" name="kuantitas" class="form-control" required>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="layanan">Layanan Cucian</label>
+                                    <input type="text" name="layanan_cucian" id="layanan" class="form-control" placeholder="Contoh: Cuci Kering" required>
+                                </div>
                             </div>
                         </div>
-                        <div class="form-group mt-3">
-                            <label>Total Harga</label>
-                            <input type="number" id="total" name="harga" class="form-control" readonly>
+
+                        <div class="form-group">
+                            <label for="alamat_customer">Alamat</label>
+                            <textarea name="alamat_customer" id="alamat_customer" class="form-control" rows="2" required></textarea>
+                        </div>
+
+                        <hr> <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="harga_satuan">Harga Satuan (Rp)</label>
+                                    <input type="number" id="harga_satuan" class="form-control" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="berat">Berat (Kg)</label>
+                                    <input type="number" step="0.1" id="berat" name="berat" class="form-control" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="total">Total Harga</label>
+                                    <input type="number" id="total" name="harga" class="form-control" readonly style="background-color: #eee;">
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
+
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+                        <a href="{{ route('transaksi.index') }}" class="btn btn-default">Batal</a>
+                    </div>
+                </form>
             </div>
-            <div class="card-footer text-right">
-                <button type="submit" class="btn btn-primary">Kirim Pesanan</button>
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 @endsection
 
 @section('js')
 <script>
-    $('#harga_satuan, #qty').on('input', function() {
-        let h = $('#harga_satuan').val() || 0;
-        let q = $('#qty').val() || 0;
-        $('#total').val(h * q);
+    $(document).ready(function() {
+        // Logika hitung otomatis tetap dipertahankan
+        $('#harga_satuan, #berat').on('input', function() {
+            let h = parseFloat($('#harga_satuan').val()) || 0;
+            let b = parseFloat($('#berat').val()) || 0;
+            $('#total').val(Math.round(h * b));
+        });
     });
 </script>
 @endsection

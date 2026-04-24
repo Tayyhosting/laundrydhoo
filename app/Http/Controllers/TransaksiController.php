@@ -8,102 +8,116 @@ use Illuminate\Http\Request;
 
 class TransaksiController extends Controller
 {
-    // Tampilan Tabel Utama (Admin & Customer)
+    // Tampilan Tabel (Disesuaikan dengan Role)
     public function index()
     {
-        $transaksis = Transaksi::latest()->get();
+        if (auth()->user()->role == 'admin') {
+            $transaksis = Transaksi::latest()->get();
+        } else {
+            $transaksis = Transaksi::where('nama_customer', auth()->user()->name)
+                                    ->latest()->get();
+        }
         return view('transaksi.index', compact('transaksis'));
     }
 
-    // Form Tambah Transaksi
     public function create()
     {
         return view('transaksi.create');
     }
 
-    // Simpan Transaksi Baru
+    // Proses Simpan Data
     public function store(Request $request)
     {
+        $request->validate([
+            'nomor_customer'  => 'required',
+            'alamat_customer' => 'required',
+            'layanan_cucian'  => 'required',
+            'berat'           => 'required|numeric',
+        ]);
+
         $isCustomer = auth()->user()->role == 'customer';
 
-        $request->validate([
-            'nomor_customer' => 'required',
-            'alamat_customer' => 'required',
-            'layanan_cucian' => 'required',
-            'kuantitas' => 'required|numeric',
-            'harga' => 'required|numeric',
-        ]);
+        // LOGIKA PERHITUNGAN (Agar tidak 0)
+        // Jika form mengirimkan input name="harga", kita pakai itu. 
+        // Jika tidak, kita hitung manual di sini.
+        $totalHarga = $request->harga; 
+
+        if (!$totalHarga || $totalHarga == 0) {
+            $layanan = strtolower($request->layanan_cucian);
+            $hargaPerKilo = 0;
+
+            if (str_contains($layanan, 'kering')) {
+                $hargaPerKilo = 5000;
+            } elseif (str_contains($layanan, 'setrika')) {
+                $hargaPerKilo = 7000;
+            } else {
+                $hargaPerKilo = 5000; // Default
+            }
+            $totalHarga = $request->berat * $hargaPerKilo;
+        }
 
         Transaksi::create([
-            'nama_customer' => $isCustomer ? auth()->user()->name : $request->nama_customer,
-            'nomor_customer' => $request->nomor_customer,
+            'nama_customer'   => $isCustomer ? auth()->user()->name : $request->nama_customer,
+            'nomor_customer'  => $request->nomor_customer,
             'alamat_customer' => $request->alamat_customer,
-            'layanan_cucian' => $request->layanan_cucian,
-            'kuantitas' => $request->kuantitas,
-            'harga' => $request->harga,
-            'status' => 'proses',
+            'layanan_cucian'  => $request->layanan_cucian,
+            'berat'           => $request->berat,
+            'harga'           => $totalHarga,
+            'status'          => 'proses',
         ]);
 
-        return redirect()->route('transaksi.index')->with('success', 'Pesanan berhasil dibuat!');
+        return redirect()->route('transaksi.index')->with('success', 'Transaksi Berhasil Disimpan!');
     }
 
-    // Form Edit (Hanya Admin yang bisa panggil rute ini)
     public function edit($id)
     {
         $transaksi = Transaksi::findOrFail($id);
         return view('transaksi.edit', compact('transaksi'));
     }
 
-    // Update Data (Hanya Admin)
     public function update(Request $request, $id)
     {
         $request->validate([
             'status' => 'required|in:proses,selesai,diambil',
-            'layanan_cucian' => 'required',
-            'kuantitas' => 'required|numeric',
-            'harga' => 'required|numeric',
+            'berat'  => 'required|numeric',
         ]);
 
         $transaksi = Transaksi::findOrFail($id);
-        
+
+        // Update harga otomatis saat edit jika berat berubah
+        $layanan = strtolower($request->layanan_cucian ?? $transaksi->layanan_cucian);
+        $hargaPerKilo = str_contains($layanan, 'setrika') ? 7000 : 5000;
+        $totalHarga = $request->berat * $hargaPerKilo;
+
         $transaksi->update([
-            'status' => $request->status,
-            'layanan_cucian' => $request->layanan_cucian,
-            'kuantitas' => $request->kuantitas,
-            'harga' => $request->harga,
+            'status'         => $request->status,
+            'layanan_cucian' => $request->layanan_cucian ?? $transaksi->layanan_cucian,
+            'berat'          => $request->berat,
+            'harga'          => $totalHarga,
         ]);
 
-        return redirect()->route('transaksi.index')->with('success', 'Transaksi berhasil diupdate!');
+        return redirect()->route('transaksi.index')->with('success', 'Data diperbarui!');
     }
 
-    // Hapus Data (Hanya Admin)
-    public function destroy($id)
+    public function show($id)
     {
         $transaksi = Transaksi::findOrFail($id);
-        $transaksi->delete();
-        return redirect()->route('transaksi.index')->with('success', 'Transaksi dihapus!');
-    }
-
-    public function show($id) {
-        $transaksi = Transaksi::findOrFail($id);
+        if (auth()->user()->role !== 'admin' && $transaksi->nama_customer !== auth()->user()->name) {
+            abort(403);
+        }
         return view('transaksi.show', compact('transaksi'));
     }
-    public function cetakStruk($id)
+
+    public function destroy($id)
     {
-        $transaksi = Transaksi::findOrFail($id);
-        return view('transaksi.struk', compact('transaksi'));
+        Transaksi::findOrFail($id)->delete();
+        return redirect()->route('transaksi.index')->with('success', 'Data dihapus!');
     }
 
     public function cetakLaporan()
     {
-        // Mengambil semua data untuk laporan
         $transaksis = Transaksi::latest()->get();
-        
-        //  Jika pakai dompdf:
         $pdf = Pdf::loadView('transaksi.pdf', compact('transaksis'));
-        return $pdf->stream('Laporan-NayyLaundry.pdf');
-
-        // Cara simpel (Print browser):
-        return view('transaksi.pdf', compact('transaksis'));
+        return $pdf->stream('Laporan-Laundry.pdf');
     }
 }

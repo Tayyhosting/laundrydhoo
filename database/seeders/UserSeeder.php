@@ -12,9 +12,9 @@ class UserSeeder extends Seeder
     {
         // Akun Admin
         User::create([
-            'name' => 'Admin NayyLaundry',
+            'name' => 'Admin BROO Ridho',
             'email' => 'admin@gmail.com',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('ridho12345'),
             'role' => 'admin',
         ]);
 

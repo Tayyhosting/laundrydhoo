@@ -8,9 +8,9 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'title' => 'NayyLaundry',
+    'title' => 'LaundryDhoo',
     'title_prefix' => '',
-    'title_postfix' => '| NayyLaundry',
+    'title_postfix' => '| LaundryDhoo',
 
     /*
     |--------------------------------------------------------------------------
@@ -37,7 +37,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'logo' => '<b>Nayy</b>Laundry',
+    'logo' => 'Laundry Ridho',
     'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
     'logo_img_class' => 'brand-image img-circle elevation-3',
     'logo_img_xl' => null,
@@ -208,14 +208,14 @@ return [
         // Sidebar items:
         [
             'text' => 'Dashboard',
-            'url'  => 'home',
-            'icon' => 'fas fa-fw fa-tachometer-alt',
+            'url'  => 'dashboard',
+            'icon' => 'fas fa-fw fa-home',
         ],
         ['header' => 'SISTEM LAUNDRY'],
         [
             'text'    => 'Transaksi',
             'url'     => 'transaksi',
-            'icon'    => 'fas fa-fw fa-cash-register',
+            'icon'    => 'fas fa-fw fa-users',
         ],
     ],
 

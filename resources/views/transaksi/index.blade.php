@@ -33,7 +33,7 @@
                         <th>ID</th>
                         <th>Nama Customer</th>
                         <th>Layanan</th>
-                        <th>Qty</th>
+                        <th>Berat</th>
                         <th>Total Harga</th>
                         <th>Status</th>
                         <th class="text-center">Aksi</th>
@@ -45,7 +45,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $t->nama_customer }}</td>
                         <td>{{ $t->layanan_cucian }}</td>
-                        <td>{{ $t->kuantitas }}</td>
+                        <td>{{ $t->berat }}</td>
                         <td>Rp {{ number_format($t->harga, 0, ',', '.') }}</td>
                         <td>
                             <span class="badge {{ $t->status == 'selesai' ? 'badge-success' : 'badge-warning' }}">
@@ -56,9 +56,6 @@
                             {{-- AKSI UMUM: Lihat Detail & Struk --}}
                             <a href="{{ route('transaksi.show', $t->id) }}" class="btn btn-sm btn-info" title="Detail">
                                 <i class="fas fa-eye"></i>
-                            </a>
-                            <a href="{{ route('transaksi.struk', $t->id) }}" target="_blank" class="btn btn-sm btn-secondary" title="Struk">
-                                <i class="fas fa-print"></i>
                             </a>
 
                             {{-- KUNCI 2: Edit & Hapus hanya muncul jika User adalah Admin --}}

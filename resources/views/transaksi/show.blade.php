@@ -49,9 +49,6 @@
                     </table>
                 </div>
                 <div class="card-footer">
-                    <a href="{{ route('transaksi.struk', $transaksi->id) }}" target="_blank" class="btn btn-default">
-                        <i class="fas fa-print"></i> Cetak Struk
-                    </a>
                     <a href="{{ route('transaksi.index') }}" class="btn btn-secondary">Kembali</a>
                 </div>
             </div>

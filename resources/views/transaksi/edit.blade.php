@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Edit Transaksi | NayyLaundry')
+@section('title', 'Edit Transaksi | LaundryDhoo')
 
 @section('content_header')
     <div class="container-fluid">
@@ -47,8 +47,8 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label>Kuantitas (Kg/Unit)</label>
-                                            <input type="number" step="0.1" name="kuantitas" class="form-control" value="{{ $transaksi->kuantitas }}" required>
+                                            <label>Berat (Kg/Unit)</label>
+                                            <input type="number" step="0.1" name="berat" class="form-control" value="{{ $transaksi->berat }}" required>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
@@ -90,7 +90,7 @@
     // Logika hitung otomatis saat edit
     $(document).ready(function() {
         // Kita asumsikan harga per unit bisa didapat dari Total / Qty awal
-        let hargaPerUnit = {{ $transaksi->harga }} / {{ $transaksi->kuantitas }};
+        let hargaPerUnit = {{ $transaksi->harga }} / {{ $transaksi->berat }};
 
         $('#qty').on('input', function() {
             let qty = $(this).val();

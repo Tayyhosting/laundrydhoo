@@ -14,7 +14,7 @@ class Transaksi extends Model
         'nomor_customer',
         'alamat_customer',
         'layanan_cucian',
-        'kuantitas',
+        'berat',
         'harga',
         'status'
     ];
